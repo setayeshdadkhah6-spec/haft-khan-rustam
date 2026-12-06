@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111a19"><title>هفت‌خان رستم | بازی ماجراجویی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+:root{--bg:#101918;--panel:#1b2924;--gold:#e0bb72;--cream:#f3ead8;--muted:#bdc5b9;--green:#8eaa78;--red:#c46c58}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#34473a,#101918 65%);color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:14px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding:8px 0 14px;gap:12px}.brand{display:flex;gap:10px;align-items:center}.seal{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:23px}.brand b{display:block}.brand small{font-size:10px;color:var(--muted)}.tag{font-size:11px;color:var(--gold);border:1px solid #e0bb7255;border-radius:20px;padding:7px 11px}
+.screen{display:none}.screen.active{display:block}.intro{display:grid;grid-template-columns:1fr .9fr;gap:24px;align-items:center;min-height:420px}.intro h1{font-size:clamp(38px,7vw,72px);line-height:1.15;margin:10px 0}.intro h1 span{color:var(--gold)}.intro p{line-height:2;color:#d0d5ca;max-width:580px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:800}.primary{background:linear-gradient(135deg,#f1d59d,#bd8e47);color:#18211c}.ghost{background:#ffffff0b;border:1px solid #ffffff30;color:var(--cream)}.cover{height:310px;border:1px solid #d8ad6155;border-radius:24px;display:grid;place-items:center;font-size:110px;background:radial-gradient(circle at 50% 20%,#657955,#344a3c 48%,#17251f);position:relative;overflow:hidden}.cover:after{content:"رستم و رخش";position:absolute;bottom:15px;background:#101918a8;border-radius:30px;padding:6px 16px;font-size:12px;color:var(--gold)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.stats{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:10px;padding:8px 12px;font-size:12px}.chip b{color:var(--gold)}.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stage{background:linear-gradient(145deg,#293b31,#18231f);color:var(--cream);border:1px solid #ffffff20;border-radius:15px;padding:14px;text-align:right;min-height:120px}.stage:disabled{opacity:.35;cursor:not-allowed}.stage.done{border-color:#85a878}.stage span{display:block;color:var(--gold);font-size:11px}.stage strong{display:block;margin:6px 0}.stage small{color:var(--muted);font-size:10px}.progress{height:7px;background:#ffffff19;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.game-head h2{margin:0;color:var(--gold)}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px}.board{position:relative;background:#18241f;border:1px solid #d8ad6155;border-radius:16px;overflow:hidden}.board canvas{display:block;width:100%;height:auto;touch-action:none}.side{background:#1b2924;border:1px solid #ffffff20;border-radius:15px;padding:14px}.side h3{margin:0 0 8px;color:var(--gold)}.side p{font-size:12px;line-height:1.9;color:#d0d5ca}.meter{height:9px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:6px 0 12px}.meter i{height:100%;display:block;width:100%;background:var(--red);transition:width .2s}.side .small{font-size:10px;color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin:14px auto 5px;direction:ltr}.controls button,.act button{border:1px solid #d8ad6160;background:#d8ad6118;color:var(--gold);border-radius:10px;height:42px;font-weight:900}.controls button:nth-child(1){grid-column:2}.controls button:nth-child(2){grid-column:1;grid-row:2}.controls button:nth-child(3){grid-column:2;grid-row:2}.controls button:nth-child(4){grid-column:3;grid-row:2}.act{display:flex;gap:8px;justify-content:center;margin-top:8px}.act button{padding:0 13px;width:auto}.hint{font-size:10px;color:var(--muted);line-height:1.8;text-align:center}.message{min-height:42px;color:var(--gold2,var(--gold));font-size:12px;line-height:1.8;margin-top:10px}
+.dialog{position:fixed;inset:0;background:#050a09d9;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}.dialog.show{display:flex}.box{max-width:520px;width:100%;background:#1c2b25;border:1px solid #d8ad6170;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 70px #0009}.box h2{color:var(--gold)}.box p{line-height:2;color:#d3d9ce;font-size:13px}.box .big{font-size:58px}.box .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:15px}
+footer{text-align:center;color:#8f9b90;font-size:10px;padding:25px 0}
+@media(max-width:760px){.intro{grid-template-columns:1fr;padding:20px 0}.cover{height:190px;order:-1;font-size:75px}.map{grid-template-columns:repeat(2,1fr)}.game-layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:5px}.side h3,.side .objective,.side .healthwrap,.side .scorewrap{grid-column:1/-1}.side .controls,.side .act{grid-column:1/-1}.game-head h2{font-size:17px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="seal">⚔</div><div><b>هفت‌خان رستم</b><small>بازی ماجراجویی بر پایه شاهنامه فردوسی</small></div></div><div class="tag">نسخه تحت وب • بدون نصب</div></header>
+<section id="home" class="screen active">
+ <div class="intro"><div><div class="eyebrow">یک پهلوان • هفت آزمون • یک سرزمین</div><h1>هفت‌خان<br><span>رستم</span></h1><p>کی‌کاووس و سپاه ایران در مازندران گرفتار شده‌اند. رستم و رخش باید از هفت خان بگذرند. این بار تو کنترل رستم را به دست می‌گیری؛ حرکت کن، از خطرها بگذر و مأموریت هر خان را کامل کن.</p><button class="btn primary" id="enter">ورود به نقشه مراحل</button> <button class="btn ghost" id="story">داستان بازی</button></div><div class="cover">🏇</div></div>
+</section>
+<section id="mapScreen" class="screen">
+ <div class="toolbar"><div><div class="eyebrow">مسیر قهرمان</div><h2 style="margin:3px 0">نقشه هفت‌خان</h2></div><div class="stats"><div class="chip">امتیاز: <b id="score">۰</b></div><div class="chip">پیشرفت: <b id="progressText">۰/۷</b></div></div></div>
+ <div class="progress"><i id="progressBar"></i></div><div class="map" id="map"></div>
+ <p class="hint">هر مرحله پس از تکمیل مرحله پیشین باز می‌شود. پیشرفت در همین مرورگر ذخیره می‌شود.</p>
+</section>
+<section id="gameScreen" class="screen">
+ <div class="game-head"><div><div class="eyebrow" id="stageNo">خان اول</div><h2 id="stageName">شیر خشمگین</h2></div><button class="btn ghost" id="backMap">بازگشت به نقشه</button></div>
+ <div class="game-layout">
+  <div class="board"><canvas id="game" width="800" height="500" aria-label="محیط بازی دوبعدی"></canvas></div>
+  <aside class="side"><h3>وضعیت پهلوان</h3><div class="healthwrap"><div class="small">سلامتی رستم</div><div class="meter"><i id="healthBar"></i></div></div><div class="scorewrap"><div class="small">امتیاز</div><b id="gameScore">۰</b></div><div class="objective"><div class="small">مأموریت</div><p id="objective">از دشمن عبور کن و مأموریت را کامل کن.</p></div><div class="small">حرکت: کلیدهای جهت‌دار یا WASD<br>حمله: Space یا دکمه حمله • جاخالی: Shift</div>
+  <div class="controls"><button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div>
+  <div class="act"><button id="attack">⚔ حمله</button><button id="dodge">⤴ جاخالی</button></div><div class="message" id="message" aria-live="polite">برای شروع حرکت کن.</div></aside>
+ </div>
+</section>
+<section id="endScreen" class="screen"><div class="intro"><div><div class="eyebrow">پایان مأموریت</div><h1>رستم؛<br><span>پهلوان جاودانه</span></h1><p>کی‌کاووس و سپاه ایران آزاد شدند. رستم و رخش پس از هفت آزمون دشوار، پیروزمندانه بازمی‌گردند. هفت‌خان به پایان رسید، اما افسانه رستم برای همیشه زنده ماند.</p><button class="btn primary" id="restart">شروع دوباره</button><button class="btn ghost" id="endMap">دیدن نقشه</button></div><div class="cover">🏆</div></div></section>
+<footer>الهام‌گرفته از روایت مشهور هفت‌خان رستم در شاهنامه فردوسی</footer>
+</div>
+<div class="dialog" id="dialog"><div class="box"><div class="big" id="dialogIcon">📜</div><h2 id="dialogTitle"></h2><p id="dialogText"></p><div class="row" id="dialogButtons"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const stages=[
+{name:"شیر خشمگین",icon:"🦁",land:"دشت سبز",objective:"به شیر نزدیک شو و با حمله او را شکست بده.",intro:"رخش در کنار رستم ایستاده است. شیر درنده به آن‌ها نزدیک می‌شود. رخش برای دفاع از همراهش آماده نبرد است.",kind:"fight",enemy:"شیر",hp:2,points:100},
+{name:"بیابان تشنه",icon:"🏜️",land:"بیابان سوزان",objective:"سه مشک آب را پیدا کن و به چشمه برس.",intro:"گرمای بیابان توان رستم و رخش را کم کرده است. سه نشانه آب را در محیط پیدا کن تا راه چشمه آشکار شود.",kind:"collect",points:120},
+{name:"اژدهای شب",icon:"🐉",land:"دشت تاریک",objective:"اژدها را با ضربه‌های پیاپی شکست بده.",intro:"اژدهایی عظیم در تاریکی پدیدار شده است. مراقب نزدیک شدنش باش و در زمان مناسب حمله کن.",kind:"boss",enemy:"اژدها",hp:5,points:180},
+{name:"زن جادوگر",icon:"🪄",land:"باغ افسون‌شده",objective:"سه نشانه جادویی را پیدا کن و افسون را بشکن.",intro:"زیبایی باغ فریبنده است. سه نماد پنهان را پیدا کن تا چهره واقعی جادو آشکار شود.",kind:"collect",points:140},
+{name:"اولاد",icon:"🛡️",land:"مرز مازندران",objective:"در نبرد اولاد را شکست بده.",intro:"اولاد راه را بسته است. با حرکت و حمله، او را شکست بده تا مسیر دیو سپید را نشان دهد.",kind:"fight",enemy:"اولاد",hp:4,points:150},
+{name:"ارژنگ دیو",icon:"👹",land:"اردوگاه دیوان",objective:"از میان دیوان عبور کن و ارژنگ دیو را شکست بده.",intro:"در اردوگاه دیوان، ارژنگ دیو در انتظار رستم است. نبرد دشوارتری در پیش داری.",kind:"boss",enemy:"ارژنگ دیو",hp:6,points:200},
+{name:"دیو سپید",icon:"👑",land:"غار تاریک",objective:"دیو سپید را شکست بده و مأموریت را کامل کن.",intro:"در ژرفای غار، دیو سپید آخرین مانع است. با دقت حرکت کن، از ضربه‌ها جاخالی بده و پیروز شو.",kind:"boss",enemy:"دیو سپید",hp:8,points:300}
+];
+let done=JSON.parse(localStorage.getItem("hk_done")||"[]"),score=+(localStorage.getItem("hk_score")||0);
+let state=null,keys={},last=0,raf=0,touchMove={x:0,y:0};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");}
+function popup(title,text,icon,buttons){$("dialogTitle").textContent=title;$("dialogText").textContent=text;$("dialogIcon").textContent=icon;$("dialogButtons").innerHTML="";buttons.forEach(o=>{let b=document.createElement("button");b.className="btn "+(o.primary?"primary":"ghost");b.textContent=o.label;b.onclick=()=>{hidePopup();o.fn()};$("dialogButtons").appendChild(b)});$("dialog").classList.add("show")}
+function hidePopup(){$("dialog").classList.remove("show")}
+function save(){localStorage.setItem("hk_done",JSON.stringify(done));localStorage.setItem("hk_score",score)}
+function renderMap(){show("mapScreen");$("score").textContent=fa(score);$("progressText").textContent=fa(done.length)+"/۷";$("progressBar").style.width=(done.length/7*100)+"%";$("map").innerHTML="";
+ stages.forEach((s,i)=>{let b=document.createElement("button");b.className="stage"+(done.includes(i)?" done":"");b.disabled=i>0&&!done.includes(i-1);b.innerHTML=`<span>خان ${fa(i+1)} ${done.includes(i)?"✓":b.disabled?"🔒":""}</span><strong>${s.icon} ${s.name}</strong><small>${done.includes(i)?"تکمیل شده":b.disabled?"ابتدا خان قبلی را انجام بده":"برای ورود انتخاب کن"}</small>`;b.onclick=()=>startStage(i);$("map").appendChild(b)});
+}
+function startStage(i){if(i>0&&!done.includes(i-1))return;let s=stages[i];state={i,x:105,y:250,hp:100,enemyHp:s.hp||0,enemyX:620,enemyY:250,items:[],collected:0,attackCd:0,invuln:0,won:false,damageFlash:0};
+ if(s.kind==="collect"){for(let n=0;n<3;n++)state.items.push({x:300+n*130,y:125+(n%2)*230,got:false})}
+ $("stageNo").textContent="خان "+fa(i+1);$("stageName").textContent=s.name;$("objective").textContent=s.objective;$("gameScore").textContent=fa(score);$("message").textContent=s.intro;
+ show("gameScreen");if(raf)cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(loop);
+}
+function moveVector(){let x=0,y=0;if(keys.ArrowLeft||keys.a||keys.A)x--;if(keys.ArrowRight||keys.d||keys.D)x++;if(keys.ArrowUp||keys.w||keys.W)y--;if(keys.ArrowDown||keys.s||keys.S)y++;x+=touchMove.x;y+=touchMove.y;let l=Math.hypot(x,y)||1;return{x:x/l,y:y/l}}
+function attack(){if(!state||state.won||state.attackCd>0)return;state.attackCd=.35;let s=stages[state.i];if(s.kind!=="collect"&&Math.hypot(state.x-state.enemyX,state.y-state.enemyY)<115){state.enemyHp--;state.enemyX+=Math.sign(state.enemyX-state.x)*10;$("message").textContent="ضربه وارد شد! قدرت دشمن: "+fa(Math.max(0,state.enemyHp));if(state.enemyHp<=0)completeStage();}}
+function dodge(){if(!state||state.won)return;state.invuln=.55;let v=moveVector();state.x=Math.max(35,Math.min(765,state.x+v.x*75));state.y=Math.max(40,Math.min(460,state.y+v.y*75));$("message").textContent="رستم با چابکی از خطر جاخالی داد."}
+function completeStage(){if(state.won)return;state.won=true;let s=stages[state.i];score+=s.points;done.push(state.i);done=[...new Set(done)].sort((a,b)=>a-b);save();$("gameScore").textContent=fa(score);setTimeout(()=>{if(state.i===6){show("endScreen")}else popup("خان با موفقیت کامل شد",s.name+" را پشت سر گذاشتی. امتیاز این خان: "+fa(s.points),"🏅",[{label:"بازگشت به نقشه",primary:true,fn:renderMap},{label:"خان بعدی",fn:()=>startStage(state.i+1)}])},250)}
+function update(dt){if(!state||state.won)return;let s=stages[state.i],v=moveVector(),speed=190;state.x=Math.max(28,Math.min(772,state.x+v.x*speed*dt));state.y=Math.max(35,Math.min(465,state.y+v.y*speed*dt));state.attackCd=Math.max(0,state.attackCd-dt);state.invuln=Math.max(0,state.invuln-dt);
+ if(s.kind==="collect"){state.items.forEach(it=>{if(!it.got&&Math.hypot(state.x-it.x,state.y-it.y)<28){it.got=true;state.collected++;$("message").textContent="نشانه پیدا شد: "+fa(state.collected)+" از ۳";if(state.collected===3)completeStage()}})}
+ else{let dx=state.x-state.enemyX,dy=state.y-state.enemyY,d=Math.hypot(dx,dy)||1;state.enemyX+=dx/d*65*dt;state.enemyY+=dy/d*65*dt;if(d<32&&state.invuln<=0){state.hp-=18*dt;state.damageFlash=.12;$("message").textContent="دشمن نزدیک شده؛ جاخالی بده!";if(state.hp<=0){state.hp=0;setTimeout(()=>popup("رستم به استراحت نیاز دارد","این خان را دوباره آغاز کن و از حمله دشمن جاخالی بده.","💫",[{label:"تلاش دوباره",primary:true,fn:()=>startStage(state.i)},{label:"نقشه مراحل",fn:renderMap}]),100)}}}
+ $("healthBar").style.width=state.hp+"%";$("gameScore").textContent=fa(score);
+}
+function draw(){let c=$("game"),ctx=c.getContext("2d"),s=stages[state.i];ctx.clearRect(0,0,800,500);
+ let grad=ctx.createLinearGradient(0,0,0,500);let colors=[["#71875b","#263d2b"],["#c49b58","#70502d"],["#263c3a","#111d20"],["#667c55","#263b2c"],["#65705a","#27372e"],["#51463b","#201d1b"],["#5b5550","#1a1b1b"]][state.i];grad.addColorStop(0,colors[0]);grad.addColorStop(1,colors[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,800,500);
+ // atmospheric stones / paths
+ ctx.fillStyle="#ffffff0b";for(let n=0;n<18;n++){let x=(n*137+31)%800,y=(n*83+19)%500;ctx.beginPath();ctx.arc(x,y,10+(n%4)*4,0,Math.PI*2);ctx.fill()}
+ ctx.strokeStyle="#e9d29a33";ctx.lineWidth=3;ctx.setLineDash([12,12]);ctx.beginPath();ctx.moveTo(20,250);ctx.lineTo(780,250);ctx.stroke();ctx.setLineDash([]);
+ // boundaries
+ ctx.strokeStyle="#e0bb7266";ctx.lineWidth=5;ctx.strokeRect(10,10,780,480);
+ if(s.kind==="collect"){state.items.forEach(it=>{if(!it.got){ctx.font="30px sans-serif";ctx.textAlign="center";ctx.fillText(state.i===1?"💧":"✴",it.x,it.y+10);}})}
+ else{drawFigure(ctx,state.enemyX,state.enemyY,s.icon,1);ctx.fillStyle="#1a1512";ctx.fillRect(state.enemyX-35,state.enemyY-48,70,7);ctx.fillStyle="#c86e59";ctx.fillRect(state.enemyX-35,state.enemyY-48,70*Math.max(0,state.enemyHp/s.hp),7);ctx.font="12px Vazirmatn";ctx.textAlign="center";ctx.fillStyle="#fff0d4";ctx.fillText(s.enemy,state.enemyX,state.enemyY-58)}
+ // rakh and hero
+ ctx.font="25px sans-serif";ctx.textAlign="center";ctx.fillText("🐎",state.x-26,state.y+25);drawFigure(ctx,state.x,state.y,"🛡️",state.invuln>0?.55:1);
+ ctx.font="13px Vazirmatn";ctx.fillStyle="#fff0d4";ctx.fillText("رستم",state.x,state.y-36);
+ if(state.attackCd>.18){ctx.strokeStyle="#ffe0a0";ctx.lineWidth=5;ctx.beginPath();ctx.arc(state.x,state.y,57,-.8,.8);ctx.stroke()}
+ ctx.fillStyle="#fff0d4";ctx.font="bold 16px Vazirmatn";ctx.textAlign="right";ctx.fillText("خان "+fa(state.i+1)+" • "+s.land,770,35);
+}
+function drawFigure(ctx,x,y,icon,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.font="40px sans-serif";ctx.textAlign="center";ctx.fillText(icon,x,y+12);ctx.restore()}
+function loop(t){if(!state)return;let dt=Math.min(.035,(t-last)/1000||0);last=t;update(dt);draw();if(!state.won)raf=requestAnimationFrame(loop)}
+$("enter").onclick=renderMap;$("story").onclick=()=>popup("آغاز داستان","کی‌کاووس به مازندران لشکر می‌کشد، اما گرفتار دیوان می‌شود و بینایی خود و سپاهیانش را از دست می‌دهد. رستم برای نجات آنان همراه رخش راهی سفری دشوار می‌شود.","📜",[{label:"متوجه شدم",primary:true,fn:renderMap}]);
+$("backMap").onclick=()=>{if(raf)cancelAnimationFrame(raf);state=null;renderMap()};
+$("endMap").onclick=renderMap;$("restart").onclick=()=>{done=[];score=0;save();renderMap()};
+document.addEventListener("keydown",e=>{keys[e.key]=true;if(e.key===" "){e.preventDefault();attack()}if(e.key==="Shift")dodge()});
+document.addEventListener("keyup",e=>keys[e.key]=false);
+$("attack").onclick=attack;$("dodge").onclick=dodge;
+document.querySelectorAll("[data-move]").forEach(b=>{let dir=b.dataset.move;const set=(v)=>{touchMove={x:0,y:0};if(v){if(dir==="left")touchMove.x=-1;if(dir==="right")touchMove.x=1;if(dir==="up")touchMove.y=-1;if(dir==="down")touchMove.y=1}};b.addEventListener("pointerdown",e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>set(false)))});
+$("dialog").addEventListener("click",e=>{if(e.target===$("dialog"))hidePopup()});
+renderMap();
+</script></body></html>
